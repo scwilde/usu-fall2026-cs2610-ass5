@@ -36,7 +36,7 @@ function App() {
           <button
             className="counter"
             onClick={() => {
-              fetch('/api/')
+              fetch('/api/name')
                 .then((res) => res.json())
                 .then((data) => setName(data.name))
             }}
