@@ -1,7 +1,19 @@
 import { Hono } from 'hono'
 
-const app = new Hono()
+import authMiddleware from './middlewares/authMiddleware.ts';
+import type { AppEnv } from './types/appEnv.ts';
 
-app.get("/api/name", (c) => c.json({ name: "Hono :)" }))
+
+const app = new Hono<AppEnv>()
+
+app.use(authMiddleware)
+app.get("/api/name", async (c) => {
+  const session = c.get("session")
+  if (session === undefined) {
+    return c.json({ name: "None" })
+  } else {
+    return c.json({ name: session.user.username })
+  }
+})
 
 export default app

@@ -1,0 +1,38 @@
+-[~] setup a database
+    -[X] create DB
+    -[X] Create sessions and users
+    -[X] Create a dummy user
+    -[X] Verify the worker can query the DB
+    -[X] Verify the guest constraint
+-[] Login
+    -[X] Auth middleware
+        -[X] On the way in
+            -[X] Looks at the cookie on the request
+            -[X] Validates the cookie
+            -[X] Sets the user if the cookie is valid
+        -[X] On the way out
+            -[X] Check the user on the response
+            -[X] If there is a user on the respone
+                -[X] Create a new record if it doesn't exist
+                -[X] Update the record if it exists and is older than x % of its lifetime
+                -[X] Set the cookie
+    -[] Login form
+    -[] Register form
+-[] Generalize form?
+    -[] Spend no more than 30m trying to generalize the form react component. If you can't, it becomes a stretch goal.
+    -[] Fix the users DB so that username must be unique
+
+
+-[] Features
+    -[] Login & Logout
+    -[] Ingredients
+        -[] Create ingredients
+        -[] Delete ingredients
+        -[] Edit ingredients
+        -[] Ingredient price observations
+    -[] Recipes
+        -[] Create Recipes
+        -[] Delete recipes
+        -[] Edit recipes
+    -[] Subrecipes
+-[] stretch features
