@@ -12,6 +12,7 @@ function HomePage() {
           : (<span>anonymous user</span>)
       }!
     </h1>
+    <button onClick={session.logout}>Log Out</button>
   </>)
 }
 

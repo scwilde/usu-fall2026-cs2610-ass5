@@ -23,14 +23,14 @@ function RegisterPage() {
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     if (formState.password !== formState.password2) {
-      setFormState({...formState, error: "Passwords do not match"})
+      return setFormState({ ...formState, error: "Passwords do not match" })
     }
 
     const res = await session.register(formState.username, formState.password)
     if (res.is_ok) {
       return navigate("/")
     } else {
-      setFormState({...formState, error: res.msg})
+      return setFormState({...formState, error: res.msg})
     }
   }
 

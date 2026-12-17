@@ -1,5 +1,5 @@
 import type { Context, MiddlewareHandler } from "hono";
-import { getCookie, setCookie } from "hono/cookie";
+import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { AppEnv } from "../types/appEnv.ts";
 
 
@@ -9,8 +9,8 @@ type SessionRow = {
   user_username: string,
 }
 
-async function hashToken(token: string): Promise<ArrayBuffer> {
-  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(token))
+async function hashToken(token: string): Promise<string> {
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token))).toBase64()
 }
 
 
@@ -35,7 +35,7 @@ async function processIngress(c: Context<AppEnv>) {
   if (sessionRow === null) return
 
   c.set("session", {
-    token: sessionRow.session_token,
+    token: session_token,
     user: {
       id: sessionRow.user_id,
       username: sessionRow.user_username,
@@ -56,7 +56,10 @@ async function processEgress(c: Context<AppEnv>) {
   `)
 
   const session = c.get("session")
-  if (session === undefined) return
+  if (session === undefined) {
+    deleteCookie(c, "session-token")
+    return
+  }
   console.log(session.user.username)
   if (session.token === null) {
     session.token = crypto.randomUUID()
