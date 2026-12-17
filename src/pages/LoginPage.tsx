@@ -26,32 +26,31 @@ function LoginPage() {
   }
 
   return (
-    <div className="content">
-      <form className="form" onSubmit={(e) => handleSubmit(e)}>
-        <h1>Login</h1>
-        <div className="form-entry">
-          <label htmlFor="username">Username</label>
-          <input
-            id="username"
-            type="text"
-            value={formState.username}
-            onChange={(e) => setFormState({...formState, username: e.target.value})}
-            required
-          />
-        </div>
-        <div className="form-entry">
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            type="password"
-            value={formState.password}
-            onChange={(e) => setFormState({...formState, password: e.target.value})}
-            required
-          />
-        </div>
-        <button className="btn-primary">Login</button>
-      </form>
-    </div>
+    <form className="form" onSubmit={(e) => handleSubmit(e)}>
+      <h1>Login</h1>
+      <div className="form-entry">
+        <label htmlFor="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          value={formState.username}
+          onChange={(e) => setFormState({...formState, username: e.target.value})}
+          required
+        />
+      </div>
+      <div className="form-entry">
+        <label htmlFor="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          value={formState.password}
+          onChange={(e) => setFormState({...formState, password: e.target.value})}
+          required
+        />
+      </div>
+      <button className="btn-primary">Login</button>
+      <h6><em>No account? Click <a href="/register">here</a> to register</em></h6>
+    </form>
   )
 }
 

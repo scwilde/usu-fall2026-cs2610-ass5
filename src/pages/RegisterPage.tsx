@@ -37,7 +37,7 @@ function RegisterPage() {
   return (
     <div className="content">
       <form className="form" onSubmit={(e) => handleSubmit(e)}>
-        <h1>Login</h1>
+        <h1>Register</h1>
         <div className="form-entry">
           <label htmlFor="username">Username</label>
           <input
@@ -68,7 +68,8 @@ function RegisterPage() {
             required
           />
         </div>
-        <button className="btn-primary">Login</button>
+        <button className="btn-primary">Register</button>
+        <h6><em>Already have an account? Click <a href="/login">here</a> to login</em></h6>
       </form>
     </div>
   )

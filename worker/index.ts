@@ -83,6 +83,7 @@ app.post("/api/login", async (c) => {
 })
 app.post("/api/logout", async (c) => {
   c.set("session", undefined)
+  return c.json({})
 })
 
 export default app

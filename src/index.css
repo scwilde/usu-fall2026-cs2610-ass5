@@ -4,6 +4,7 @@
     --color-bg-secondary: #F3EAE0;
     --color-bg-highlight: #A9502E;
     --color-text-primary: #2E2A27;
+    --color-text-secondary: #a38a77;
 }
 body {
     margin: 0;
@@ -11,8 +12,11 @@ body {
 }
 #root {
     height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 .content {
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -42,6 +46,12 @@ body {
 .form-entry>input {
     font-size: 20px;
 }
+.form h6 {
+    color: var(--color-text-secondary);
+}
+.form a {
+    color: var(--color-bg-highlight);
+}
 /* /\/\ ======== Forms ======== /\/\ */
 /* \/\/ ======== buttons ======== \/\/ */
 .btn-primary {
@@ -49,9 +59,73 @@ body {
     color: var(--color-bg-primary);
     font-size: 20px;
     padding: 5px;
-
+    border: none;
+}
+.btn-discrete {
+    background-color: transparent;
+    font-size: 20px;
+    padding: 5px;
+    border: 2px solid;
+}
+.btn-discrete:hover {
+    background-color: rgba(0, 0, 0, 0.1);
 }
 /* /\/\ ======== buttons ======== /\/\ */
+/* \/\/ ======== section ======== \/\/ */
+.navbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: var(--color-bg-highlight);
+    align-items: stretch;
+}
+
+.navbar-brand {
+    font-size: 40px;
+    text-decoration: none;
+    color: var(--color-bg-primary);
+    margin: 5px;
+}
+
+.navbar-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.navbar-links a {
+    text-decoration: none;
+    color: var(--color-bg-primary);
+    margin: 5px;
+}
+.navbar-links a:hover {
+    text-decoration: underline;
+    color: var(--color-bg-secondary);
+}
+
+.navbar-auth {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    font-size: 20px;
+    color: var(--color-bg-primary);
+}
+.navbar-auth a {
+    text-decoration: none;
+    color: var(--color-bg-primary);
+    margin: 10px;
+}
+.navbar-auth a:hover {
+    text-decoration: underline;
+    color: var(--color-bg-secondary);
+}
+.navbar-auth .btn {
+    margin: 10px;
+    border-color: var(--color-bg-primary);
+    border-radius: 5px;
+    color: var(--color-bg-primary);
+}
+/* /\/\ ======== section ======== /\/\ */
+
 
 /* \/\/ ======== section ======== \/\/ */
 /* /\/\ ======== section ======== /\/\ */
