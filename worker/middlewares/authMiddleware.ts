@@ -57,11 +57,14 @@ async function processEgress(c: Context<AppEnv>) {
 
   const session = c.get("session")
   if (session === undefined) return
+  console.log(session.user.username)
   if (session.token === null) {
     session.token = crypto.randomUUID()
   }
 
+  console.log("before")
   await query.bind(await hashToken(session.token), session.user.id).run()
+  console.log("after")
   setCookie(c, "session-token", session.token)
 }
 

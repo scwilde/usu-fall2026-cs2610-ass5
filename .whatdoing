@@ -16,7 +16,26 @@
                 -[X] Create a new record if it doesn't exist
                 -[X] Update the record if it exists and is older than x % of its lifetime
                 -[X] Set the cookie
-    -[] Login form
+    -[~] Auth context
+        -[] The actual context
+        -[] context has 4 states
+            -[X] anonymous
+            -[] auth
+                -[] contains a user
+            -[X] loading
+            -[] redirected
+                -[] contains redirecturl
+        -[] login function
+            -[] Calls the /api/login endpoint
+            -[] changes state
+            -[] redirects back if was in the redirect state
+        -[] register function
+            -[] Calls the /api/register endpoint
+            -[] changes state
+            -[] redirects back if was in the redirect state
+    -[~] Login form
+        -[] Form that accepts username and password
+        -[] on submit, call the login function
     -[] Register form
 -[] Generalize form?
     -[] Spend no more than 30m trying to generalize the form react component. If you can't, it becomes a stretch goal.
