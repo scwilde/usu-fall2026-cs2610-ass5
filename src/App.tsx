@@ -2,7 +2,7 @@ import { Routes, Route } from 'react-router'
 import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
 import RegisterPage from './pages/RegisterPage'
-import NavBar from './components/NavBar'
+import NavBar from './components/NavBarComp'
 
 function App() {
   return (<>
