@@ -17,6 +17,7 @@ function NavBar() {
       <div className="navbar-links">
         <NavLink to="/" end>Home</NavLink>
         <NavLink to="/recipes">Recipes</NavLink>
+        <NavLink to="/recipes/new">New Recipe</NavLink>
       </div>
 
       <div className="navbar-auth">

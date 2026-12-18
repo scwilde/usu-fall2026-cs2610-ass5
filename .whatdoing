@@ -17,29 +17,37 @@
                 -[X] Update the record if it exists and is older than x % of its lifetime
                 -[X] Set the cookie
     -[~] Auth context
-        -[] The actual context
-        -[] context has 4 states
+        -[X] The actual context
+        -[~] context has 4 states
             -[X] anonymous
-            -[] auth
-                -[] contains a user
+            -[X] auth
+                -[X] contains a user
             -[X] loading
             -[] redirected
                 -[] contains redirecturl
-        -[] login function
-            -[] Calls the /api/login endpoint
-            -[] changes state
-            -[] redirects back if was in the redirect state
-        -[] register function
-            -[] Calls the /api/register endpoint
-            -[] changes state
-            -[] redirects back if was in the redirect state
-    -[~] Login form
-        -[] Form that accepts username and password
-        -[] on submit, call the login function
-    -[] Register form
--[] Generalize form?
-    -[] Spend no more than 30m trying to generalize the form react component. If you can't, it becomes a stretch goal.
-    -[] Fix the users DB so that username must be unique
+        -[X] login function
+            -[X] Calls the /api/login endpoint
+            -[X] changes state
+            -[X] redirects back if was in the redirect state
+        -[X] register function
+            -[X] Calls the /api/register endpoint
+            -[X] changes state
+            -[X] redirects back if was in the redirect state
+    -[X] Login form
+        -[X] Form that accepts username and password
+        -[X] on submit, call the login function
+    -[X] Register form
+-[] Unify API calls so they are typesafe everywhere except their one single file
+    -[] define the auth api
+    -[] implement auth api changes
+    -[] also add network error handling to the api
+-[] recipes
+    -[] Basic recipe
+        -[] title
+        -[] description
+        -[] cook time
+        -[] prep time
+        -[]
 
 
 -[] Features

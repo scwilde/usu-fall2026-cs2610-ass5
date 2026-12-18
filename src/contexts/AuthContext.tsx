@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { createContext, useState, useEffect, useContext } from "react";
+import * as AuthApi from "../api/auth";
 
 type AuthState =
   | { status: "loading" }
@@ -21,69 +22,83 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     async function fetchMe() {
-      const res = await fetch('/api/me')
-      switch (res.status) {
-        case 200:
-          setAuthState({
-            status: "auth",
-            username: (await res.json()).username
-          })
-          break
-        case 401:
-          setAuthState({
-            status: "anonymous"
-          })
-          break
+      try {
+        const res = await AuthApi.getMe()
+        switch (res.status) {
+          case "ok":
+            setAuthState({ status: "auth", username: res.username })
+            break
+          case "no session":
+            setAuthState({ status: "anonymous" })
+            break
+          case "api error":
+            console.error(`something went wrong in the auth API: ${res.message}`)
+            setAuthState({ status: "anonymous" })
+            break
+          case "bad response":
+            console.error(`auth API returned an unknown response: ${res.code} ${res.message}`)
+            setAuthState({ status: "anonymous" })
+            break
+        }
+      } catch (err) {
+        console.error("Could not reach auth API:", err)
+        setAuthState({ status: "anonymous" })
       }
     }
-    console.log("AuthProvider mounted")
     fetchMe()
-    return () => console.log("AuthProvider unmounted")
   }, [])
 
   async function register(username: string, password: string): Promise<FormResult> {
-    const res = await fetch("/api/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password })
-    })
+    const res = await AuthApi.postRegister(username, password)
     switch (res.status) {
-      case 200:
+      case "ok":
         setAuthState({ status: "auth", username })
         return { is_ok: true }
-      case 403:
-        return { is_ok: false, msg: "Not allowed to register" }
-      case 500:
-        return { is_ok: false, msg: "Something went wrong" }
-      default:
-        return { is_ok: false, msg: `Unknown API response: ${res.status}` }
+      case "already logged in":
+        return { is_ok: false, msg: "Already logged in" }
+      case "username taken":
+        return { is_ok: false, msg: "Username is already taken" }
+      case "api error":
+        return { is_ok: false, msg: `Something went wrong: ${res.message}` }
+      case "bad response":
+        return { is_ok: false, msg: `Unknown auth API response: ${res.code} ${res.message}` }
+      case "fetch error":
+        console.error(res.err)
+        return { is_ok: false, msg: `Could not reach the auth API` }
     }
   }
 
   async function login(username: string, password: string): Promise<FormResult> {
-    const res = await fetch("/api/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password })
-    })
+    const res = await AuthApi.postLogin(username, password)
     switch (res.status) {
-      case 200:
+      case "ok":
         setAuthState({ status: "auth", username })
         return { is_ok: true }
-      case 401:
-        return { is_ok: false, msg: "Authentication failed" }
-      case 403:
-        return { is_ok: false, msg: "Not allowed to register" }
-      case 500:
+      case "auth failed":
+        return { is_ok: false, msg: "Invalid username or password" }
+      case "already logged in":
+        return { is_ok: false, msg: "Already logged in" }
+      case "api error":
         return { is_ok: false, msg: "Something went wrong" }
-      default:
-        return { is_ok: false, msg: `Unknown API response: ${res.status}` }
+      case "bad response":
+        return { is_ok: false, msg: `Unknown auth API response: ${res.code} ${res.message}` }
+      case "fetch error":
+        console.error(res.err)
+        return { is_ok: false, msg: "Could not reach the auth API" }
     }
   }
 
   async function logout() {
-    await fetch("/api/logout", { method: "POST" })
-    setAuthState({ status: "anonymous" })
+    try {
+      const res = await AuthApi.postLogout()
+      if (res.status === "ok") {
+        setAuthState({ status: "anonymous" })
+      } else {
+        console.error("Logout failed:", res)
+      }
+    } catch (err) {
+      console.error("Logout failed:", err)
+    }
   }
 
   return (
