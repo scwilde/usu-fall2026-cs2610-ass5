@@ -1,10 +1,5 @@
-function postJson(url: string, body: unknown): Promise<Response> {
-  return fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  })
-}
+import { postJson } from "./apiUtils"
+
 
 export async function getMe():
   Promise<
@@ -21,9 +16,12 @@ export async function getMe():
     switch (res.status) {
       case 200: {
         const { username } = await res.json()
-        if (typeof username !== "string") {
-          return { status: "bad response", code: res.status, message: "Returned JSON malformed" }
-        }
+        if (typeof username !== "string")
+          return {
+            status: "bad response",
+            code: res.status,
+            message: "OK response missing username"
+          }
         return { status: "ok", username }
       }
       case 401:

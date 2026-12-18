@@ -38,6 +38,12 @@ body {
     font-size: 20px;
     color: var(--color-text-primary)
 }
+
+.form-title {
+    align-self: center;
+    margin: 0;
+}
+
 .form-entry {
     display: flex;
     flex-direction: column;
@@ -46,6 +52,14 @@ body {
 .form-entry>input {
     font-size: 20px;
 }
+
+.form-btns {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+}
+
 .form h6 {
     color: var(--color-text-secondary);
 }
