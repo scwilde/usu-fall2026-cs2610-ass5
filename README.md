@@ -45,8 +45,10 @@ Since cloudflare workers are serverless I wound up having to use Hono instead, w
 
 Cloudflare provides a database called D1, which workers support natively and which has a built in migration system, so I just used that instead of trying to host a postgresql server. D1 uses sqlite syntax.
 ## AI Use
-I wound up getting sick on Wednesday which slowed me down badly. Because of this I relented and installed Claude Code to help with some more menial tasks like writing boiler plate and to speed up bug hunting. I also had Claude write the first draft of most of the react frontends since that is what I had the least experience with and what was taking me the longest. I also used Claude to refresh myself on syntax things rather than trying to google and reading through docs. 
+I wound up getting sick on Wednesday which slowed me down badly. Because of this I relented and installed Claude Code to help with some more menial tasks like writing boiler plate and to speed up bug hunting. I also had Claude write the first draft of most of the react frontends since that is what I had the least experience with and what was taking me the longest. I also used Claude to refresh myself on syntax things rather than trying to google and reading through docs.
 
-Other than react and boilerplate (both of which I reviewed thoroughly) I did not allow claude to touch any actual files and just had it suggest specific changes. Claude writes code like me when I was 12.
+Other than react and boilerplate (both of which I reviewed thoroughly) I did not allow claude to touch any actual files and just had it suggest specific changes; Claude writes code like me when I was 12.
+
+Had I not gotten sick I am confident I could have reached this point and gone further without using Claude Code.
 ## Using the app
 A test user, `JohnDoe`, with the password `cs2610ass5` has been provided to showcase the app. John has one recipe he has created, which is a taco salad recipe.
