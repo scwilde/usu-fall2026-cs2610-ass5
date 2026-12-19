@@ -85,7 +85,7 @@ body {
     background-color: rgba(0, 0, 0, 0.1);
 }
 /* /\/\ ======== buttons ======== /\/\ */
-/* \/\/ ======== section ======== \/\/ */
+/* \/\/ ======== navbar ======== \/\/ */
 .navbar {
     display: flex;
     flex-direction: row;
@@ -138,8 +138,23 @@ body {
     border-radius: 5px;
     color: var(--color-bg-primary);
 }
-/* /\/\ ======== section ======== /\/\ */
-
+/* /\/\ ======== navbar ======== /\/\ */
+/* \/\/ ======== recipe-full ======== \/\/ */
+.recipe-full {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg-primary);
+    padding: 20px;
+    filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.1));
+    border-radius: 2px;
+}
+.recipe-full>h6 {
+    margin-bottom: 10px;
+}
+.recipe-full>* {
+    margin: 0;
+}
+/* /\/\ ======== recipe-full ======== /\/\ */
 
 /* \/\/ ======== section ======== \/\/ */
 /* /\/\ ======== section ======== /\/\ */

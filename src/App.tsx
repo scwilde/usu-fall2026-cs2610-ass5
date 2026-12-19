@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage'
 import RegisterPage from './pages/RegisterPage'
 import NavBar from './components/NavBarComp'
 import RecipeFormPage from './pages/RecipeFormPage'
+import RecipePage from './pages/RecipePage'
 
 function App() {
   return (<>
@@ -15,6 +16,7 @@ function App() {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/recipes">
           <Route path="new" element={<RecipeFormPage />} />
+          <Route path=":recipe_id" element={<RecipePage />}></Route>
         </Route>
       </Routes>
     </div>

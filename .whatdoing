@@ -37,17 +37,44 @@
         -[X] Form that accepts username and password
         -[X] on submit, call the login function
     -[X] Register form
--[] Unify API calls so they are typesafe everywhere except their one single file
-    -[] define the auth api
-    -[] implement auth api changes
-    -[] also add network error handling to the api
+-[X] Unify API calls so they are typesafe everywhere except their one single file
+    -[X] define the auth api
+    -[X] implement auth api changes
+    -[X] also add network error handling to the api
 -[] recipes
-    -[] Basic recipe
-        -[] title
-        -[] description
-        -[] cook time
-        -[] prep time
-        -[]
+    -[X] Create recipe
+    -[] Display recipe details
+        -[] Recipe page
+            -[X] dummy API
+            -[X] Correct Claude
+                -[X] page state
+                -[X] error messages
+            -[X] Make it work
+            -[X] Style
+        -[X] single recipe API abstraction
+            -[X] dummy endpoint
+            -[X] the rest
+        -[X] recipe endpoint
+            -[X] Pull from DB
+        -[X] After creating a recipe navigate to it
+    -[] Display all recipes
+        -[] All recipes page
+            -[] page state
+            -[] Recipe brief element
+                -[] Dummy recipes
+            -[] All recipes API abstraction
+                -[] Dummy endpoint
+            -[] All recipes endpoint
+        -[] Sorting options
+        -[] Add a create_at date to recipes
+    -[] Edit a single recipe
+-[] Error messages on forms
+-[] ingredients
+    -[] Create ingredient
+    -[] List all ingredients
+    -[] Edit ingredient
+    -[] Add ingredients to recipe
+-[] redirection when trying to access protected pages
 
 
 -[] Features

@@ -12,4 +12,4 @@
 --     END
 -- RETURNING *;
 
-SELECT * FROM recipes;
+SELECT * FROM users;

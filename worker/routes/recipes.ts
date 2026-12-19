@@ -28,4 +28,26 @@ recipesRoute.post("/", async (c) => {
   return c.json({ new_recipe_id })
 })
 
+recipesRoute.get("/:recipe_id", async (c) => {
+  const query = c.env.ass5_d1_dev.prepare(`
+    SELECT id, title, description, servings
+    FROM recipes
+    WHERE
+      id = ?1
+      AND
+      owned_by = ?2
+  `)
+
+  const recipe_id = Number(c.req.param("recipe_id"))
+  if (isNaN(recipe_id)) throw new HTTPException(404)
+
+  const session = c.get("session")
+  if (!session) throw new HTTPException(401)
+
+  const recipe = await query.bind(recipe_id, session.user.id).first()
+  if (!recipe) throw new HTTPException(404)
+
+  return c.json(recipe)
+})
+
 export default recipesRoute

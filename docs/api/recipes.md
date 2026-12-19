@@ -24,8 +24,8 @@ Create a new recipe
 - 401: You are not not currently logged in
 - 500: Internal server error
 
-### `GET /api/recipes/:id`
-Get the recipe with id `id`
+### `GET /api/recipes/:recipe_id`
+Get the recipe with id `recipe_id`
 #### Returns
 - 200: Logged in, recipe exists and is yours -> Recipe
 - 401: Not logged in

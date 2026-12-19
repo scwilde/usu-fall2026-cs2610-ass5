@@ -1,17 +1,16 @@
 import { useState } from "react";
-import { postCreateRecipe, type Recipe } from "../api/recipes";
+import { postCreateRecipe, type RecipeContents } from "../api/recipes";
 import { useNavigate } from "react-router";
 
-const blankRecipe: Recipe = {
-  id: null,
+const blankRecipe: RecipeContents = {
   title: "",
   description: "",
   servings: 0,
 }
 
-type Props = { recipe?: Recipe, formTitle?: string }
+type Props = { recipe: RecipeContents, formTitle: string }
 
-type FormState = Recipe & { error?: string }
+type FormState = RecipeContents & { error?: string }
 
 function RecipeFormPage({
   recipe = blankRecipe,
@@ -25,7 +24,7 @@ function RecipeFormPage({
     const res = await postCreateRecipe(formState)
     switch (res.status) {
       case "ok":
-        return navigate("/")
+        return navigate(`/recipes/${res.new_recipe_id}`)
       case "not logged in":
         setFormState({ ...formState, error: "Not allowed to save recipe" })
         break
