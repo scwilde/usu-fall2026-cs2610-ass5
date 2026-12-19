@@ -36,7 +36,6 @@ This is an app designed to relieve some cognitive load when doing tasks such as 
     - [ ] in the list of all the recipes you can see a third cost: how much it would cost to make the recipe taking into account your current pantry/fridge
   - [ ] tagging system for tagging recipes. Secondary stretch to this - small AI model trained on the tagging habbits of each user to help suggest tags for newly added recipes.
   - [ ] Price tracking over time - a graph view where you can see all the past price observations for any ingredients you select, or all the ingredients in a recipe, etc. This is so you can potentially observe any trends that might be useful for making food cheaper - like maybe it would be cheaper to buy the ingredients for your thanksgiving dinner 3 weeks before thanksgiving.
-## Stretch goals
 ## Who is this even for?
 This is primarily meant to be for my demographic --- that is, college students trying to figure out how to get all the nutrients they need without breaking the bank. I feel like most of us wind up giving up or going based on vibes, especially any of us who are neurodivergent, since we just don't have the time or energy to actually figure it out.
 ## Architecture & relation to course content
